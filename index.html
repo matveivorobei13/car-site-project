@@ -8,11 +8,38 @@
 </head>
 <body>
     <div class="tutorial">
-        <h1>Drive X вітає!</h1>
-        <div class="information">
-            <img src="">
-            <p>На нашому сайті ви можете купити або продати машина та автомобіль який потрібно</p>
+        <h1>Drive <span>X</span> вітає!</h1>
+        <div class="information" id="tutor_1">
+            <img src="img/car_logo.png">
+            <p>На нашому сайті ви можете<br> купити або продати машина та<br> автомобіль який потрібно</p>
         </div>
+        <div class="information" id="tutor_2">
+            <div class="catalog_images">
+                <img src="img/car_logo.png">
+                <img src="img/car_logo.png">
+                <img src="img/car_logo.png">
+                <img src="img/car_logo.png">
+                <img src="img/car_logo.png">
+                <img src="img/car_logo.png">
+                <img src="img/car_logo.png">
+                <img src="img/car_logo.png">
+                <img src="img/car_logo.png">
+                <img src="img/car_logo.png">
+                <img src="img/car_logo.png">
+                <img src="img/car_logo.png">
+            </div>
+            <p>У нас є великикий каталог різноманітних<br> машин автомобілів серед яких ви можете<br> вибрати саме те що вас зацікавило</p>
+        
+        </div>
+        <div class="information" id="tutor_3">
+            <img src="img/seting.png">
+            <p>У нас є зручний інтерфейс який допоможе<br> вам швидко знайти потрібну інформацію<br> та зробити покупку або продаж</p>
+        </div>
+        <div class="information" id="tutor_4">
+            <img src="img/station.png">
+            <p>Ви вже можете приступати до<br> вибору або продажу машини,<br> бажаємо успіхів!</p>
+        </div>
+            
         <div class="navigate">
             <div class="puncts">
                 <div class="punct"></div>
@@ -23,10 +50,510 @@
             <div class="buttons">
                 <button class="skip">Пропустити</button>
                 <button class="next">Далі</button>
-                <button class="next">Назад</button>
+                <button class="back">Назад</button>
             </div>
         </div>
     </div>
-    
+    <div class="main_page">
+        <header>
+            <div class="top_header">
+                <img src="img/car_logo.png">
+                <h1>Drive <span>X</span></h1>
+                <nav>
+                    <a href="#">Головна</a>
+                    <a href="#">Про нас</a>
+                    <a href="profile.html">Профіль</a>
+                    <a href="#">Акції</a>
+                </nav>
+            </div>
+            <div class="bottom_header">
+                <div class="let_start">
+                    <h1>Поїхали</h1>
+                    <p>Продайте свій автомобіль<br> швидко та вигідно<br> з DriveX</p>
+                    <button>Почати</button>
+                </div>
+                <div class="banner_images">
+                    <img src="img/banner_car1_1.png">
+                   
+                </div>
+            </div>
+        </header>
+        <main>
+            <div class="carusel">
+                <h2>Швидкий вибір машин</h2>
+                <div class="carusel_div">
+                    <img src="img/left_arrow.png" class="carusel_btn_left">
+                    <div class="carusel_items">
+                        <div class="carusel_items_inside">
+                            <div class="carusel_item">
+                                <img src="img/banner_car1_2.png">
+                                <h3>Назва машини</h3>
+                            </div>
+                            <div class="carusel_item">
+                                <img src="img/banner_car1_3.png">
+                                <h3>Назва машини</h3>
+                            </div>
+                            <div class="carusel_item">
+                                <img src="img/banner_car1_2.png">
+                                <h3>Назва машини</h3>
+                            </div>
+                            <div class="carusel_item">
+                                <img src="img/banner_car1_3.png">
+                                <h3>Назва машини</h3>
+                            </div>
+                            <div class="carusel_item">
+                                <img src="img/banner_car1_2.png">
+                                <h3>Назва машини</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <img src="img/left_arrow.png" class="carusel_btn_right">   
+                    </div>
+                </div>
+            
+            <div class="catalog">
+                <h1>Основний каталог<img src="img/catalog_ikon.png"></h1>
+                <div class="change_catalog">
+                    <div class="change_auto">
+                         <div class="change_name">
+                            <h2>Автомобілі</h2>
+                            <img src="img/car_logo.png">
+                        </div>
+                        <span class="separator_catalog_theme"></span>
+                    </div>
+                    <div class="change_moto">
+                        <div class="change_name">
+                            <h2>Мото</h2>
+                            <img src="img/car_logo2.png">
+                        </div>
+                        <span class="separator_catalog_theme2"></span>
+                    </div>
+                </div>
+                <div class="catalog_content">
+                    <div class="search_and_filter">
+                        <input class="search" placeholder="Пошук">
+                        <div class="filter_div">
+                            <h3>Фільтри</h3>
+                            <div class="filters">
+                                <div class="filter">
+                                    <p>Марка</p>
+                                    <div class="filter_content">
+                                        <input id="mark_type1" type="checkbox">
+                                        <label for="mark_type1">Toyota</label>
+                                        <input id="mark_type2" type="checkbox">
+                                        <label for="mark_type2">Honda</label>
+                                        <input id="mark_type3" type="checkbox">
+                                        <label for="mark_type3">BMW</label>
+                                        <input id="mark_type4" type="checkbox">
+                                        <label for="mark_type4">Mercedes</label>
+                                        <input id="mark_type5" type="checkbox">
+                                        <label for="mark_type5">Audi</label>
+                                        <input id="mark_type6" type="checkbox">
+                                        <label for="mark_type6">Ford</label>
+                                        <input id="mark_type7" type="checkbox">
+                                        <label for="mark_type7">Volkswagen</label>
+                                        <input id="mark_type8" type="checkbox">
+                                        <label for="mark_type8">Nissan</label>
+                                        <input id="mark_type9" type="checkbox">
+                                        <label for="mark_type9">Mazda</label>
+                                        <input id="mark_type10" type="checkbox">
+                                        <label for="mark_type10">Hyundai</label>
+                                    </div>
+                                </div>
+                                <div class="filter">
+                                    <p>Марка</p>
+                                    <div class="filter_content">
+                                        <p>Toyota</p>
+                                        <input id="model_type1" type="checkbox">
+                                        <label for="model_type1">Camry</label>
+                                        <input id="model_type2" type="checkbox">
+                                        <label for="model_type2">Corolla</label>
+                                        <input id="model_type3" type="checkbox">
+                                        <label for="model_type3">RAV4</label>
+                                        <p>Honda</p>
+                                        <input id="model_type4" type="checkbox">
+                                        <label for="model_type4">Civic</label>
+                                        <input id="model_type5" type="checkbox">
+                                        <label for="model_type5">Accord</label>
+                                        <input id="model_type6" type="checkbox">
+                                        <label for="model_type6">CR-V</label>
+                                        <p>BMW</p>
+                                        <input id="model_type7" type="checkbox">
+                                        <label for="model_type7">X3</label>
+                                        <input id="model_type8" type="checkbox">
+                                        <label for="model_type8">X5</label>
+                                        <input id="model_type9" type="checkbox">
+                                        <label for="model_type9">3 Series</label>
+                                        <p>Mercedes</p>
+                                        <input id="model_type10" type="checkbox">
+                                        <label for="model_type10">C-Class</label>
+                                        <input id="model_type11" type="checkbox">
+                                        <label for="model_type11">E-Class</label>
+                                        <input id="model_type12" type="checkbox">
+                                        <label for="model_type12">S-Class</label>
+                                        <p>Audi</p>
+                                        <input id="model_type13" type="checkbox">
+                                        <label for="model_type13">A4</label>
+                                        <input id="model_type14" type="checkbox">
+                                        <label for="model_type14">A6</label>
+                                        <input id="model_type15" type="checkbox">
+                                        <label for="model_type15">A8</label>
+                                        <p>Ford</p>
+                                        <input id="model_type16" type="checkbox">
+                                        <label for="model_type16">Focus</label>
+                                        <input id="model_type17" type="checkbox">
+                                        <label for="model_type17">Mustang</label>
+                                        <input id="model_type18" type="checkbox">
+                                        <label for="model_type18">Explorer</label>
+                                        <p>Volkswagen</p>
+                                        <input id="model_type19" type="checkbox">
+                                        <label for="model_type19">Fox</label>
+                                        <input id="model_type20" type="checkbox">
+                                        <label for="model_type20">Golf</label>
+                                        <input id="model_type21" type="checkbox">
+                                        <label for="model_type21">Passat</label>
+                                        <p>Nissan</p>
+                                        <input id="model_type22" type="checkbox">
+                                        <label for="model_type22">Sentra</label>
+                                        <input id="model_type23" type="checkbox">
+                                        <label for="model_type23">Altima</label>
+                                        <input id="model_type24" type="checkbox">
+                                        <label for="model_type24">Maxima</label>
+                                        <p>Mazda</p>
+                                        <input id="model_type25" type="checkbox">
+                                        <label for="model_type25">CX-5</label>
+                                        <input id="model_type26" type="checkbox">
+                                        <label for="model_type26">CX-9</label>
+                                        <input id="model_type27" type="checkbox">
+                                        <label for="model_type27">Mazda3</label>
+                                        <p>Hyndai</p>
+                                        <input id="model_type28" type="checkbox">
+                                        <label for="model_type28">Accent</label>
+                                        <input id="model_type29" type="checkbox">
+                                        <label for="model_type29">Elantra</label>
+                                        <input id="model_type30" type="checkbox">
+                                        <label for="model_type30">Tucson</label>
+                                    </div>
+                                </div>
+                                <div class="filter">
+                                    <p>Ціна</p>
+                                    <div class="filter_content">
+                                        <label>Мін</label>
+                                        <input type="number">
+                                        <label>Макс</label>
+                                        <input type="number">
+                                    </div>
+                                </div>
+                                <div class="filter">
+                                    <p>Рік</p>
+                                    <div class="filter_content">
+                                        <label>Від</label>
+                                        <input type="number">
+                                        <label>До</label>
+                                        <input type="number">
+                                    </div>
+                                <div class="filter">
+                                    <p>Пробіг</p>
+                                    <div class="filter_content">
+                                        <label>Від</label>
+                                        <input type="number">
+                                        <label>До</label>
+                                        <input type="number">
+                                    </div>
+                                </div>
+                                <div class="filter">
+                                    <p>Тип кузову</p>
+                                    <div class="filter_content">
+                                        <input id="cyzov_type1" type="checkbox">
+                                        <label for="cyzov_type1">Sedan</label>
+                                        <input id="cyzov_type2" type="checkbox">
+                                        <label for="cyzov_type2">Hatchback</label>
+                                        <input id="cyzov_type3" type="checkbox">
+                                        <label for="cyzov_type3">Wagon</label>
+                                        <input id="cyzov_type4" type="checkbox">
+                                        <label for="cyzov_type4">Crossover</label>
+                                    </div>
+                                </div>
+                                <div class="filter">
+                                    <p>Тип палива</p>
+                                    <div class="filter_content">
+                                        <input id="palivo_type1" type="checkbox">
+                                        <label for="palivo_type1">бензин</label>
+                                        <input id="palivo_type2" type="checkbox">
+                                        <label for="palivo_type2">дизель</label>
+                                        <input id="palivo_type3" type="checkbox">
+                                        <label for="palivo_type3">електро</label>
+                                        <input id="palivo_type4" type="checkbox">
+                                        <label for="palivo_type4">гібрид</label>
+                                        <input id="palivo_type5" type="checkbox">
+                                        <label for="palivo_type5">газ/</label>
+                                    </div>
+                                </div>
+                                <div class="filter">
+                                    <p>Коробка передач</p>
+                                    <div class="filter_content">
+                                        <input id="box_type1" type="checkbox">
+                                        <label for="box_type1">механіка</label>
+                                        <input id="box_type2" type="checkbox">
+                                        <label for="box_type2">автомат</label>
+                                        <input id="box_type3" type="checkbox">
+                                        <label for="box_type3">робот</label>
+                                        <input id="box_type4" type="checkbox">
+                                        <label for="box_type4">варіатор</label>
+                                      
+                                    </div>
+                                </div>
+                                <div class="filter">
+                                    <p>Привід</p>
+                                    <div class="filter_content">
+                                        <input id="privod_type1" type="checkbox">
+                                        <label for="privod_type1">передній</label>
+                                        <input id="privod_type2" type="checkbox">
+                                        <label for="privod_type2">задній</label>
+                                        <input id="privod_type3" type="checkbox">
+                                        <label for="privod_type3">повний</label>
+                                    </div>
+                                </div>
+                                <div class="filter">
+                                    <p>Колір</p>
+                                    <div class="filter_content">
+                                        <input id="color_type1" type="checkbox">
+                                        <label for="color_type1">білий</label>
+                                        <input id="color_type2" type="checkbox">
+                                        <label for="color_type2">чорний</label>
+                                        <input id="color_type3" type="checkbox">
+                                        <label for="color_type3">сірий</label>
+                                        <input id="color_type1" type="checkbox">
+                                        <label for="color_type1">жовтий</label>
+                                        <input id="color_type2" type="checkbox">
+                                        <label for="color_type2">синій</label>
+                                        <input id="color_type3" type="checkbox">
+                                        <label for="color_type3">червоний</label>
+                                        <input id="color_type3" type="checkbox">
+                                        <label for="color_type3">зелений</label>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="catalog_cards">
+                    <div class="card">
+                        <h1 class="card_name">Назва машини</h1>
+                        <div class="card_image">
+                        <img src="img/test_card_car.png">
+                            <div class="catalog_card_buttons">
+                                <button class="buy_car">Ціна</button>
+                                <button class="view_page">Більше</button>
+                            </div>                      
+                        </div>
+                        <div class="catalog_card_info">
+                            <ul>
+                                <li>Марка модель</li>
+                                <li>палива</li>
+                                <li>Рік</li>    
+                                <li>Колір</li>
+                            </ul>
+                        </div>
+                </div>
+                    <div class="card">
+                        <h1>Назва машини</h1>
+                        <div class="card_image">
+                        <img src="img/test_card_car.png">
+                            <div class="catalog_card_buttons">
+                                <button>Ціна</button>
+                                <button>Більше</button>
+                            </div>                      
+                        </div>
+                        <div class="catalog_card_info">
+                            <ul>
+                                <li>Марка модель</li>
+                                <li>палива</li>
+                                <li>Рік</li>    
+                                <li>Колір</li>
+                            </ul>
+                        </div>
+                </div>
+                
+            </div>
+            </div>
+            <div class="catalog_moto_content">
+                <div class="moto_search_and_filters">
+                    <input class="moto_search" placeholder="Пошук">
+                    <div class="moto_filter_div">
+                        <h3>Фільтри</h3>
+                        <div class="moto_filters">
+                            <div class="moto_filter">
+                                <p>Марка</p>
+                                <div class="moto_filter_content">
+                                    <input id="moto_mark_type1" type="checkbox">
+                                    <label for="moto_mark_type1">Yamaha</label>
+                                    <input id="moto_mark_type2" type="checkbox">
+                                    <label for="moto_mark_type2">Honda</label>
+                                    <input id="moto_mark_type3" type="checkbox">
+                                    <label for="moto_mark_type3">Suzuki</label>
+                                    <input id="moto_mark_type4" type="checkbox">
+                                    <label for="moto_mark_type4">Kawasaki</label>
+                                    <input id="moto_mark_type5" type="checkbox">
+                                    <label for="moto_mark_type5">Ducati</label>
+                                    <input id="moto_mark_type6" type="checkbox">
+                                    <label for="moto_mark_type6">BMW</label>
+                                    <input id="moto_mark_type7" type="checkbox">
+                                    <label for="moto_mark_type7">Harley-Davidson</label>
+                                </div>
+                            </div>
+                            <div class="moto_filter">
+                                <p>Модель</p>
+                                <div class="moto_filter_content">
+                                    <p>Yamaha</p>
+                                    <input id="moto_model_type1" type="checkbox">
+                                    <label for="moto_model_type1">YZF-R1</label>
+                                    <input id="moto_model_type2" type="checkbox">
+                                    <label for="moto_model_type2">MT-07</label>
+                                    <input id="moto_model_type3" type="checkbox">
+                                    <label for="moto_model_type3">R15</label>
+                                    <p>Honda</p>
+                                    <input id="moto_model_type4" type="checkbox">
+                                    <label for="moto_model_type4">CBR600RR</label>
+                                    <input id="moto_model_type5" type="checkbox">
+                                    <label for="moto_model_type5">CB500F</label>
+                                    <input id="moto_model_type6" type="checkbox">
+                                    <label for="moto_model_type6">CB300F</label>
+                                    <p>Suzuki</p>
+                                    <input id="moto_model_type7" type="checkbox">
+                                    <label for="moto_model_type7">GSX-R150</label>
+                                    <input id="moto_model_type8" type="checkbox">
+                                    <label for="moto_model_type8">VZ800</label>
+                                    <input id="moto_model_type9" type="checkbox">
+                                    <label for="moto_model_type9">Hayabusa</label>
+                                    <p>Kawasaki</p>
+                                    <input id="moto_model_type10" type="checkbox">
+                                    <label for="moto_model_type10">Ninja ZX-14R</label>
+                                    <input id="moto_model_type11" type="checkbox">
+                                    <label for="moto_model_type11">Vulcan S</label>
+                                    <input id="moto_model_type12" type="checkbox">
+                                    <label for="moto_model_type12">Z125</label>
+                                    <p>Ducati</p>
+                                    <input id="moto_model_type13" type="checkbox">
+                                    <label for="moto_model_type13">Panigale V2</label>
+                                    <input id="moto_model_type14" type="checkbox">
+                                    <label for="moto_model_type14">Multistrada 1200</label>
+                                    <input id="moto_model_type15" type="checkbox">
+                                    <label for="moto_model_type15">Scrambler 1100</label>
+                                    <p>BMW</p>
+                                    <input id="moto_model_type16" type="checkbox">
+                                    <label for="moto_model_type16">S1000RR</label>
+                                    <input id="moto_model_type17" type="checkbox">
+                                    <label for="moto_model_type17">F800ST</label>
+                                    <input id="moto_model_type18" type="checkbox">
+                                    <label for="moto_model_type18">GTS</label>
+                                    <p>Harley-Davidson</p>
+                                    <input id="moto_model_type19" type="checkbox">
+                                    <label for="moto_model_type19">Street 750</label>
+                                    <input id="moto_model_type20" type="checkbox">
+                                    <label for="moto_model_type20">Fat Boy</label>
+                                    <input id="moto_model_type21" type="checkbox">
+                                    <label for="moto_model_type21">Softail</label>
+                                </div>
+                            </div>
+                            <div class="moto_filter">
+                                <p>Тип мотоцикла</p>
+                                <div class="moto_filter_content">
+                                    <input id="type_moto1" type="checkbox">
+                                    <label for="type_moto1">Спортбайк</label>
+                                    <input id="type_moto2" type="checkbox">
+                                    <label for="type_moto2">Круїзер</label>
+                                    <input id="type_moto3" type="checkbox">
+                                    <label for="type_moto3">Туристичний</label>
+                                    <input id="type_moto4" type="checkbox">
+                                    <label for="type_moto4">Ендуро</label>
+                                    <input id="type_moto5" type="checkbox">
+                                    <label for="type_moto5">Скутер</label>
+                                </div>
+                            </div>
+                            <div class="moto_filter">
+                                <p>Об'єм двигуна</p>
+                                <div class="moto_filter_content">
+                                    <input id="engine_volume1" type="checkbox">
+                                    <label for="engine_volume1">До 500 см³</label>
+                                    <input id="engine_volume2" type="checkbox">
+                                    <label for="engine_volume2">501-750 см³</label>
+                                    <input id="engine_volume3" type="checkbox">
+                                    <label for="engine_volume3">751-1000 см³</label>
+                                    <input id="engine_volume4" type="checkbox">
+                                    <label for="engine_volume4">Більше 1000 см³</label>
+                                </div>
+                            </div>
+                            <div class="moto_filter">
+                                    <p>Ціна</p>
+                                    <div class="moto_filter_content">
+                                        <label>Мін</label>
+                                        <input type="number">
+                                        <label>Макс</label>
+                                        <input type="number">
+                                    </div>
+                                </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="moto_cards">
+                     <div class="moto_card">
+                        <h1>Назва</h1>
+                        <div class="card_image">
+                        <img src="img/test_card_car.png">
+                            <div class="moto_catalog_card_buttons">
+                                <button>Ціна</button>
+                                <button>Більше</button>
+                            </div>                      
+                        </div>
+                        <div class="moto_catalog_card_info">
+                            <ul>
+                                <li>Марка модель</li>
+                                <li>палива</li>
+                                <li>Рік</li>    
+                                <li>Колір</li>
+                            </ul>
+                        </div>
+                </div>
+                     <div class="moto_card">
+                        <h1>Назва</h1>
+                        <div class="card_image">
+                        <img src="img/test_card_car.png">
+                            <div class="moto_catalog_card_buttons">
+                                <button>Ціна</button>
+                                <button>Більше</button>
+                            </div>                      
+                        </div>
+                        <div class="moto_catalog_card_info">
+                            <ul>
+                                <li>Марка модель</li>
+                                <li>палива</li>
+                                <li>Рік</li>    
+                                <li>Колір</li>
+                            </ul>
+                        </div>
+                </div>
+                </div>
+            </div>
+            </div>
+
+        </main>
+        <footer>
+            <h1>DriveX</h1>
+            <div class="footer_content">
+                <p>Продаж перевірених автомобілей з гарантією</p>
+                <p>Працюємо по всій країні</p>
+                <p>У роботі з 2026</p>
+            </div>
+            <div class="footer_images">
+                <img src="img/car_logo.png">
+                <img src="img/car_logo2.png">
+            </div>
+        </footer>
+    </div>
+        
+    <script src="script.js"></script>
 </body>
 </html>
