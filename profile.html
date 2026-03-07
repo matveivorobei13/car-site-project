@@ -13,10 +13,10 @@
             <img src="img/avatar.png">
             <h2>Ім'я користувача</h2>
             <div class="profile_btns">
-                <button>Редагувати</button>
-                <button>Статистика</button>
-                <button>В меню</button>
-                <button>Продати</button>
+                <button class="edit_profile">Редагувати</button>
+               
+                <button class="to_menu">В меню</button>
+                
             </div>
         </div>
         <div class="profile_static">
@@ -38,57 +38,461 @@
             </div>
             <div class="basket_items">
                 <div class="basket_cards">
-                    <div class="basket_card">
-                        <img src="img/test_card_car.png">
-                        <div class="name_card">
-                            <p>Назва машини</p>
-                            <h3>назва</h3>
-                        </div>
-                        <div class="price_card">
-                            <p>Ціна</p>
-                            <h3>ціна</h3>
-                        </div>
-                        <div class="price_dop_card">
-                            <p>Ціна за послуги</p>
-                            <h3>ціна</h3>
-                        </div>
-                        <div class="price_sum_card">
-                            <p>Загальна ціна</p>
-                            <h3>ціна</h3>
-                        </div>
-                        <div class="basket_card_btns">
-                            <button class="view_page">більше</button>
-                            <button><img src="img/delete.png"></button>
-                            <button><img src="img/edit.png"></button>
-                        </div>
-                    </div>
+                    
                 </div>
                     <h2 class="total_price">Загальна вартість: 10000 грн</h2>
                     <button class="buy_basket">Купити</button>
             </div>
             <div class="liked_items">
-                 <div class="card">
-                        <h1>Назва машини</h1>
-                        <div class="card_image">
-                        <img src="img/test_card_car.png">
-                            <div class="catalog_card_buttons">
-                                <button class="buy_car">Ціна</button>
-                                <button class="view_page">Більше</button>
-                                <button class="delete_liked">Видалити</button>
-                            </div>                      
-                        </div>
-                        <div class="catalog_card_info">
-                            <ul>
-                                <li>Марка модель</li>
-                                <li>палива</li>
-                                <li>Рік</li>    
-                                <li>Колір</li>
-                            </ul>
-                        </div>
-                </div>
+                
             </div>
            
         </div>
+        <dialog class="buy_module">
+            <form method="dialog">
+                <h1>Для покупки заповніть форму</h1>
+                <p>Ім'я тапрізвище</p>
+                <input type="text" placeholder="Введіть ім'я та фамілію">
+                <p>Номер телефону</p>
+                <input type="text" placeholder="Введіть номер телефону">
+                <p>Адреса доставки</p>
+                <input type="text" placeholder="Введіть адресу доставки">
+                <p>Спосіб оплати</p>
+                <select>
+                    <option value="card">Картка</option>
+                    <option value="cash">Готівка</option>
+                    <option value="paypal">PayPal</option>
+                </select>
+                <button class="confirm_buy">Підтвердити</button>
+                <button class="cancel_buy">Скасувати</button>
+            </form>
+        </dialog>
+        <dialog class="edit_dialog">
+            <form method="dialog">
+                <h1>Редагування профілю</h1>
+                <p>Ім'я користувача</p>
+                <input class="edit_name" type="text" placeholder="Введіть нове ім'я користувача" maxlength="20">
+                <p>Зображення профілю</p>
+                <input class="edit_img" type="text" placeholder="Введіть URL зображення профілю">
+                <button class="confirm_edit">Підтвердити</button>
+                <button class="cancel_edit">Скасувати</button>
+            </form>
+        </dialog>
     </div>
+    <script type="module">
+        import { car_list } from './data.js';
+        import { moto_list } from './data.js';
+        let edit_dialog = document.querySelector('.edit_dialog')
+        let cancel_edit_btn = document.querySelector('.cancel_edit')
+        let cormfirm_edit_btn = document.querySelector('.confirm_edit')
+        let edit_name_input = document.querySelector('.edit_name')
+        let edit_img_input = document.querySelector('.edit_img')
+        let edit_profile_btn = document.querySelector('.edit_profile')
+        let profile_img = document.querySelector('.profile_name img')
+        let profile_name = document.querySelector('.profile_name h2')
+        let profile_data_name = localStorage.getItem('profile_name') || 'Ім\'я користувача'
+        profile_name.innerText = profile_data_name
+        let profile_data_img = localStorage.getItem('profile_img') || 'img/default_profile.png'
+        profile_img.src = profile_data_img
+        edit_profile_btn.addEventListener('click', function(){
+            edit_dialog.showModal()
+        })
+        cancel_edit_btn.addEventListener('click', function(){
+            edit_dialog.close()
+        })
+        cormfirm_edit_btn.addEventListener('click', function(){
+            if(edit_name_input.value.trim() !== ''){
+                profile_name.innerText = edit_name_input.value
+                localStorage.setItem('profile_name', edit_name_input.value)
+            }
+            if(edit_img_input.value.trim() !== ''){
+                profile_img.src = edit_img_input.value
+                localStorage.setItem('profile_img', edit_img_input.value)
+            }
+            edit_dialog.close()
+        })
+        let change_basket_btn = document.querySelector('.basket')
+        let change_liked_btn = document.querySelector('.liked')
+        let basket_items = document.querySelector('.basket_items')
+        let liked_items = document.querySelector('.liked_items')
+        let basket_separator = document.querySelector('.basket_separator')
+        let liked_separator = document.querySelector('.liked_separator')
+        change_basket_btn.addEventListener('click', function(){
+            basket_items.style.display = 'flex'
+            liked_items.style.display = 'none'
+            basket_separator.style.display = 'block'
+            change_basket_btn.style.opacity = '1'
+            change_liked_btn.style.opacity = '0.5'
+            liked_separator.style.display = 'none'
+        })
+        change_liked_btn.addEventListener('click', function(){
+            basket_items.style.display = 'none'
+            liked_items.style.display = 'flex'
+            liked_separator.style.display = 'block'
+            change_liked_btn.style.opacity = '1'
+            change_basket_btn.style.opacity = '0.5'
+            basket_separator.style.display = 'none'
+        })
+        let basket_sum = document.querySelector('.total_price')
+        let basket_cars_id = JSON.parse(localStorage.getItem('basket_cars')) || []
+        let basket_motos_id = JSON.parse(localStorage.getItem('basket_motos')) || []
+        if(basket_cars_id.length === 0 && basket_motos_id.length === 0){
+            basket_sum.style.display = 'none'
+            document.querySelector('.buy_basket').style.display = 'none'
+        }
+        let total_price = 0
+        let modal_inputs = document.querySelectorAll('.buy_module form input')
+        let buy_basket_btn = document.querySelector('.buy_basket')
+        let cornfirm_buy_btn = document.querySelector('.confirm_buy')
+        let return_menu_btn = document.querySelector('.to_menu')
+        return_menu_btn.addEventListener('click', function(){
+            window.location.href = 'index.html'
+        })
+        cornfirm_buy_btn.addEventListener('click', function(){
+        let cormfirmed = true
+          for(let input_i=0; input_i < modal_inputs.length; input_i++){
+            if(modal_inputs[input_i].value.trim() === ''){
+                alert('Будь ласка, заповніть всі поля форми')
+                cormfirmed = false
+                return
+                break
+                
+            }
+          }
+          if(cormfirmed){
+            alert('Дякуємо за покупку!')
+            localStorage.removeItem('basket_cars')
+            localStorage.removeItem('basket_motos')
+            window.location.reload()
+          }
+        })
+
+        buy_basket_btn.addEventListener('click', () => {
+            document.querySelector('.buy_module').showModal()
+        })
+        
+        basket_cars_id.forEach(item => {
+            let basket_car_item = car_list.find(car => car.id === item)
+            let basket_card = document.createElement('div')
+            basket_card.className = 'basket_card'
+            let basket_card_img = document.createElement('img')
+            basket_card_img.src = basket_car_item.image[0]
+            basket_card.appendChild(basket_card_img)
+                let name_card = document.createElement('div')
+                name_card.className = 'name_card'
+                let name_card_p = document.createElement('p')
+                name_card_p.innerText = 'Назва машини'
+                let name_card_h3 = document.createElement('h3')
+                name_card_h3.innerText = basket_car_item.marka + ' ' + basket_car_item.model
+                name_card.appendChild(name_card_p)
+                name_card.appendChild(name_card_h3)
+                basket_card.appendChild(name_card)
+                let price_card = document.createElement('div')
+                price_card.className = 'price_card'
+                let price_card_p = document.createElement('p')
+                price_card_p.innerText = 'Ціна'
+                let price_card_h3 = document.createElement('h3')
+                price_card_h3.innerText = basket_car_item.price + ' грн'
+                price_card.appendChild(price_card_p)
+                price_card.appendChild(price_card_h3)
+                basket_card.appendChild(price_card)
+                let number_product_card = document.createElement('div')
+                number_product_card.className = 'price_dop_card'
+                let number_product_card_p = document.createElement('p')
+                number_product_card_p.innerText = 'Кількість'
+                let number_product_card_h3 = document.createElement('input')
+                number_product_card_h3.dataset.id = basket_car_item.id
+                number_product_card_h3.dataset.list_type = 'car'
+                number_product_card_h3.type = 'number'
+                number_product_card_h3.min = '1'
+                number_product_card_h3.value = '1'
+                number_product_card.appendChild(number_product_card_p)
+                number_product_card.appendChild(number_product_card_h3)
+                basket_card.appendChild(number_product_card)
+                let price_sum_card = document.createElement('div')
+                price_sum_card.className = 'price_sum_card'
+                let price_sum_card_p = document.createElement('p')
+                price_sum_card_p.innerText = 'Загальна ціна'
+                let price_sum_card_h3 = document.createElement('h3')
+                price_sum_card_h3.innerText = `${basket_car_item.price * Number(number_product_card_h3.value)} грн`
+                price_sum_card.appendChild(price_sum_card_p)
+                price_sum_card.appendChild(price_sum_card_h3)
+                basket_card.appendChild(price_sum_card)
+                let basket_card_btns = document.createElement('div')
+                basket_card_btns.className = 'basket_card_btns'
+                let view_page_btn = document.createElement('button')
+                view_page_btn.className = 'view_page'
+                view_page_btn.innerText = 'Більше'
+                let delete_btn = document.createElement('button')
+                delete_btn.addEventListener('click', function(){
+                    let basket_cars_id = JSON.parse(localStorage.getItem('basket_cars')) || []
+                    let new_basket_cars_id = basket_cars_id.filter(id => id !== basket_car_item.id)
+                    localStorage.setItem('basket_cars', JSON.stringify(new_basket_cars_id))
+                    window.location.reload()
+                })
+                delete_btn.innerHTML = `<img src="img/delete.png">`
+                
+                number_product_card_h3.addEventListener('change', () => {
+                    
+                    price_sum_card_h3.innerText = `${basket_car_item.price * Number(number_product_card_h3.value)} грн`
+                        let all_price_sum_card_h3 = document.querySelectorAll('.price_dop_card input')
+                        total_price = 0
+                        all_price_sum_card_h3.forEach(item => {
+                            if(item.dataset.list_type === 'car'){
+                                let current_basket_car_item = car_list.find(car => car.id == item.dataset.id)
+                                total_price += Number(item.value) * current_basket_car_item.price
+                            } else if(item.dataset.list_type === 'moto'){
+                                let current_basket_moto_item = moto_list.find(moto => moto.id == item.dataset.id)
+                                total_price += Number(item.value) * current_basket_moto_item.price
+                            }
+                        })
+                        basket_sum.innerText = `Загальна вартість: ${total_price} грн`
+                    
+                   
+                })
+                basket_card_btns.appendChild(view_page_btn)
+                basket_card_btns.appendChild(delete_btn)
+                view_page_btn.addEventListener('click', function(){
+                    window.location.href = `product.html?type=car&id=${basket_car_item.id}`
+                })
+                basket_card.appendChild(basket_card_btns)
+                document.querySelector('.basket_cards').appendChild(basket_card)
+
+        });
+
+        basket_motos_id.forEach(item => {
+            let basket_moto_item = moto_list.find(car => car.id === item)
+            let basket_card = document.createElement('div')
+            basket_card.className = 'basket_card'
+            let basket_card_img = document.createElement('img')
+            basket_card_img.src = basket_moto_item.image[0]
+            basket_card.appendChild(basket_card_img)
+                let name_card = document.createElement('div')
+                name_card.className = 'name_card'
+                let name_card_p = document.createElement('p')
+                name_card_p.innerText = 'Назва машини'
+                let name_card_h3 = document.createElement('h3')
+                name_card_h3.innerText = basket_moto_item.marka + ' ' + basket_moto_item.model
+                name_card.appendChild(name_card_p)
+                name_card.appendChild(name_card_h3)
+                basket_card.appendChild(name_card)
+                let price_card = document.createElement('div')
+                price_card.className = 'price_card'
+                let price_card_p = document.createElement('p')
+                price_card_p.innerText = 'Ціна'
+                let price_card_h3 = document.createElement('h3')
+                price_card_h3.innerText = basket_moto_item.price + ' грн'
+                price_card.appendChild(price_card_p)
+                price_card.appendChild(price_card_h3)
+                basket_card.appendChild(price_card)
+                let number_product_card = document.createElement('div')
+                number_product_card.className = 'price_dop_card'
+                let number_product_card_p = document.createElement('p')
+                number_product_card_p.innerText = 'Кількість'
+                let number_product_card_h3 = document.createElement('input')
+                number_product_card_h3.dataset.id = basket_moto_item.id
+                number_product_card_h3.dataset.list_type = 'moto'
+                number_product_card_h3.type = 'number'
+                number_product_card_h3.min = '1'
+                number_product_card_h3.value = '1'
+                number_product_card.appendChild(number_product_card_p)
+                number_product_card.appendChild(number_product_card_h3)
+                basket_card.appendChild(number_product_card)
+                let price_sum_card = document.createElement('div')
+                price_sum_card.className = 'price_sum_card'
+                let price_sum_card_p = document.createElement('p')
+                price_sum_card_p.innerText = 'Загальна ціна'
+                let price_sum_card_h3 = document.createElement('h3')
+                price_sum_card_h3.innerText = `${basket_moto_item.price * Number(number_product_card_h3.value)} грн`
+                price_sum_card.appendChild(price_sum_card_p)
+                price_sum_card.appendChild(price_sum_card_h3)
+                basket_card.appendChild(price_sum_card)
+                let basket_card_btns = document.createElement('div')
+                basket_card_btns.className = 'basket_card_btns'
+                let view_page_btn = document.createElement('button')
+                view_page_btn.className = 'view_page'
+                view_page_btn.innerText = 'Більше'
+                let delete_btn = document.createElement('button')
+                delete_btn.addEventListener('click', function(){
+                    let basket_motos_id = JSON.parse(localStorage.getItem('basket_motos')) || []
+                    let new_basket_motos_id = basket_motos_id.filter(id => id !== basket_moto_item.id)
+                    localStorage.setItem('basket_motos', JSON.stringify(new_basket_motos_id))
+                    window.location.reload()
+                })
+                delete_btn.innerHTML = `<img src="img/delete.png">`
+                
+                number_product_card_h3.addEventListener('change', () => {
+                    
+                    price_sum_card_h3.innerText = `${basket_moto_item.price * Number(number_product_card_h3.value)} грн`
+                        let all_price_sum_card_h3 = document.querySelectorAll('.price_dop_card input')
+                        total_price = 0
+                        all_price_sum_card_h3.forEach(item => {
+                            if(item.dataset.list_type === 'car'){
+                                let current_basket_car_item = car_list.find(car => car.id == item.dataset.id)
+                                total_price += Number(item.value) * current_basket_car_item.price
+                            } else if(item.dataset.list_type === 'moto'){
+                            let current_basket_moto_item = moto_list.find(moto => moto.id == item.dataset.id)
+                            total_price += Number(item.value) * current_basket_moto_item.price
+                            }
+                        })
+                        basket_sum.innerText = `Загальна вартість: ${total_price} грн`
+                    
+                   
+                })
+                basket_card_btns.appendChild(view_page_btn)
+                basket_card_btns.appendChild(delete_btn)
+                view_page_btn.addEventListener('click', function(){
+                    window.location.href = `product.html?type=moto&id=${basket_moto_item.id}`
+                })
+                basket_card.appendChild(basket_card_btns)
+                document.querySelector('.basket_cards').appendChild(basket_card)
+
+        });
+        let allInputs = document.querySelectorAll('.price_dop_card input');
+        total_price = 0;
+
+        allInputs.forEach(item => {
+            if(item.dataset.list_type === 'car'){
+                let carItem = car_list.find(car => car.id == item.dataset.id);
+                total_price += Number(item.value) * carItem.price;
+            } 
+            else if(item.dataset.list_type === 'moto'){
+                let motoItem = moto_list.find(moto => moto.id == item.dataset.id);
+                total_price += Number(item.value) * motoItem.price;
+            }
+        });
+
+        basket_sum.innerText = `Загальна вартість: ${total_price} грн`;
+        let cars_liked = JSON.parse(localStorage.getItem('liked_cars')) || []
+        let motos_liked = JSON.parse(localStorage.getItem('liked_motos')) || []
+        cars_liked.forEach(liked_index => {
+            let liked = car_list.find(el => el.id === liked_index)
+            let car_card_div = document.createElement('div')
+            car_card_div.className = "card"
+            let car_card_div_h1 = document.createElement('h1')
+            car_card_div.appendChild(car_card_div_h1)
+            car_card_div_h1.innerHTML = liked.marka
+            car_card_div_h1.className = 'card_name'
+            let card_image = document.createElement('div')
+            card_image.className = 'card_image'
+            car_card_div.appendChild(card_image)
+            let card_image_img = document.createElement('img')
+            card_image.appendChild(card_image_img)
+            card_image_img.src = liked.image[0]
+            let card_buttons = document.createElement('div')
+            card_buttons.className = 'catalog_card_buttons'
+            card_image.appendChild(card_buttons)
+            let card_button_buy = document.createElement('button')
+            card_button_buy.innerHTML = `${liked.price}$`
+            let card_button_view = document.createElement('button')
+            card_button_view.innerHTML = "Більше"
+            let card_button_dislike = document.createElement('button')
+            card_button_dislike.innerHTML = 'видалити'
+            card_buttons.appendChild(card_button_buy)
+            card_buttons.appendChild(card_button_view)
+            card_buttons.appendChild(card_button_dislike)
+            let card_info = document.createElement('div')
+            card_info.className = "catalog_card_info"
+            car_card_div.appendChild(card_info)
+            let card_info_ul = document.createElement('ul')
+            card_info.appendChild(card_info_ul)
+            let info_ul_item1 = document.createElement('li')
+            info_ul_item1.innerHTML = liked.marka + liked.model
+            let info_ul_item2 = document.createElement('li')
+            info_ul_item2.innerHTML = liked.palivo
+            let info_ul_item3 = document.createElement('li')
+            info_ul_item3.innerHTML = `${liked.year} рік`
+            let info_ul_item4 = document.createElement('li')
+            info_ul_item4.innerHTML = liked.color
+            card_info_ul.appendChild(info_ul_item1)
+            card_info_ul.appendChild(info_ul_item2)
+            card_info_ul.appendChild(info_ul_item3)
+            card_info_ul.appendChild(info_ul_item4)
+            car_card_div.dataset.id = liked.id
+            
+            car_card_div.dataset.id = liked.id
+            liked_items.appendChild(car_card_div)
+            card_button_view.addEventListener("click", function(){
+                
+                window.location.href = `product.html?type=car&id=${liked.id}`
+            
+                
+                
+                
+            })
+            card_button_dislike.addEventListener('click', function(){
+                car_card_div.remove()
+                let liked_cars_id = JSON.parse(localStorage.getItem('liked_cars')) || []
+                let new_liked_cars_id = liked_cars_id.filter(id => id !== liked.id)
+                localStorage.setItem('liked_cars', JSON.stringify(new_liked_cars_id))
+                window.location.reload()
+            })
+        });
+        
+        motos_liked.forEach(liked_index => {
+            let liked = moto_list.find(el => el.id === liked_index)
+            let car_card_div = document.createElement('div')
+            car_card_div.className = "card"
+            let car_card_div_h1 = document.createElement('h1')
+            car_card_div.appendChild(car_card_div_h1)
+            car_card_div_h1.innerHTML = liked.marka
+            car_card_div_h1.className = 'card_name'
+            let card_image = document.createElement('div')
+            card_image.className = 'card_image'
+            car_card_div.appendChild(card_image)
+            let card_image_img = document.createElement('img')
+            card_image.appendChild(card_image_img)
+            card_image_img.src = liked.image[0]
+            let card_buttons = document.createElement('div')
+            card_buttons.className = 'catalog_card_buttons'
+            card_image.appendChild(card_buttons)
+            let card_button_buy = document.createElement('button')
+            card_button_buy.innerHTML = `${liked.price}$`
+            let card_button_view = document.createElement('button')
+            card_button_view.innerHTML = "Більше"
+            let card_button_dislike = document.createElement('button')
+            card_button_dislike.innerHTML = 'видалити'
+            card_buttons.appendChild(card_button_buy)
+            card_buttons.appendChild(card_button_view)
+            card_buttons.appendChild(card_button_dislike)
+            let card_info = document.createElement('div')
+            card_info.className = "catalog_card_info"
+            car_card_div.appendChild(card_info)
+            let card_info_ul = document.createElement('ul')
+            card_info.appendChild(card_info_ul)
+            let info_ul_item1 = document.createElement('li')
+            info_ul_item1.innerHTML = liked.marka + liked.model
+            let info_ul_item2 = document.createElement('li')
+            info_ul_item2.innerHTML = liked.palivo
+            let info_ul_item3 = document.createElement('li')
+            info_ul_item3.innerHTML = `${liked.year} рік`
+            let info_ul_item4 = document.createElement('li')
+            info_ul_item4.innerHTML = liked.color
+            card_info_ul.appendChild(info_ul_item1)
+            card_info_ul.appendChild(info_ul_item2)
+            card_info_ul.appendChild(info_ul_item3)
+            card_info_ul.appendChild(info_ul_item4)
+            car_card_div.dataset.id = liked.id
+            
+            car_card_div.dataset.id = liked.id
+            liked_items.appendChild(car_card_div)
+            card_button_view.addEventListener("click", function(){
+                product_type = 'moto'
+                window.location.href = `product.html?type=moto&id=${liked.id}`
+            
+                
+                
+                
+            })
+            card_button_dislike.addEventListener('click', function(){
+                car_card_div.remove()
+                let liked_motos_id = JSON.parse(localStorage.getItem('liked_motos')) || []
+                let new_liked_motos_id = liked_motos_id.filter(id => id !== liked.id)
+                localStorage.setItem('liked_motos', JSON.stringify(new_liked_motos_id))
+                window.location.reload()
+            })
+        });
+        
+    </script>
 </body>
 </html>
